@@ -19,6 +19,14 @@ func OpenCSV(filename string) (io.Reader, error) {
 	return file, nil
 }
 
+func ParseCSV[T any](filename string, trimLeadingSpace bool) ([]T, error) {
+	file, err := OpenCSV(filename)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCSVRows[T](file, trimLeadingSpace)
+}
+
 // ParseCSVRows 解析整个 CSV（第一行表头，之后为数据），
 // 返回按 csv 标签填充好的 []T。T 为任意带 csv 标签的结构体。
 // trimLeadingSpace=true表示第一行为表头，数据从第2行开始取
